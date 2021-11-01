@@ -1,3 +1,7 @@
+# NOTE: THIS IS ABOUT CONTENT THAT IS NOT YET RELEASED
+
+In an effort to make this compression freely accessible and easy to include in any project without having to take the extra step through xml, the project also generates a serialization library (FileDBSerializer.dll) that provides fast and easy-to-use serialization. 
+
 # FileDBDocument Object Structure Documentation
 
 You can view the full source of the Object Structure [here](https://github.com/anno-mods/FileDBReader/blob/master/FileDBSerializer/FileDBSerializer/FileDBSerialization/DocumentElements.cs)
