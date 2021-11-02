@@ -42,7 +42,10 @@ At the end of the file, there is a dictionary containing a mapping of IDs to the
 | Array of Tag/Attrib Names | 0-terminated ASCII String |
 | Fill Bytes | Fill up with 0x00 until the block size is dividable by 8 |
 
-IDs are only available in a 16 bit range, even though the content section uses them in 32 bit representation, the Tags and Attrib Dictionary can only work with Int16s. Otherwise, ID naming convention is exactly the same as in version 1. 
+> Otherwise, ID allocating convention is exactly the same as in version 1. 
+
+!!! IDs are only available in a 16 bit range !!! 
+Even though the content section uses them in 32 bit representation, the Tags and Attrib Dictionary can only work with Int16s. 
 
 # Magic Bytes 
 
