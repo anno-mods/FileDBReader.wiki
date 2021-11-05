@@ -92,7 +92,7 @@ class Serializing
 
 > the Serialize method takes in any stream, serializes into it and returns the result. This means you could also serialize directly to, i.e. a FileStream, if you wanted to do so.
 
-> Be aware that serializing into a FileStream directly comes at a significant performance increase. Instead, I would recommend to serialize into a MemoryStream and then copying the result into a FileStream.
+> Be aware that serializing into a FileStream directly comes at a significant performance loss. Instead, I would recommend to serialize into a MemoryStream and then copying the result into a FileStream.
 
 
 # Deserializing Usage
