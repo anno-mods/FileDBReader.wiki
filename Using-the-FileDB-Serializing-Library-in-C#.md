@@ -23,6 +23,8 @@ int OFFSET_TO_OFFSETS { get; }
 byte[] MAGIC_BYTES { get; }
 //Number of Magic Bytes
 int MAGIC_BYTE_COUNT { get; }
+
+IEnumerable<FileDBNode> SelectNodes(String LookupPath)
 ```
 
 > This interface has two implementations by default, one for each file version. 
@@ -51,6 +53,8 @@ String GetID()
 List<FileDBNode> Children
 //Number of Children in this tag
 int ChildCount
+
+IEnumerable<FileDBNode> SelectNodes(String LookupPath)
 ```
 
 ## class Attrib (extends FileDBNode)
@@ -116,3 +120,26 @@ class Deserializing
 ```
 
 > You need to know the version of a document before deserializing. 
+
+# Node Lookups
+
+You can run very primitive and simple Node Lookups by Node Names in the DOM structure, separated by "/" 
+
+```
+Root1
+    ChildA
+        ChildChild
+    ChildB
+```
+
+In the above Node Structure "document", you can look up ChildA with:
+
+```C#
+document.SelectNodes("Root1/ChildA");
+```
+
+> You can also run lookups for Tags. in this case, the lookup will start at the Tags' children. 
+
+> This Lookup will always return an IEnumerable<FileDBNode>. 
+
+If you want to use it, the extension method SelectNodes(String Lookup) is available for every IEnumerable<FileDBNode>.
