@@ -4,9 +4,9 @@ In an effort to make this compression freely accessible and easy to include in a
 
 You can view the full source of the Object Structure [here](https://github.com/anno-mods/FileDBReader/blob/master/FileDBSerializer/FileDBSerializer/FileDBSerialization/DocumentElements.cs)
 
-## interface FileDBDocument
+## interface IFileDBDocument
 
-At top level, there is a FileDBDocument interface, which provides:
+At top level, there is a IFileDBDocument interface, which provides:
 
 ```C#
 //root level FileDBNodes
@@ -25,6 +25,7 @@ byte[] MAGIC_BYTES { get; }
 int MAGIC_BYTE_COUNT { get; }
 
 IEnumerable<FileDBNode> SelectNodes(String LookupPath)
+FileDBNode SelectSingleNode(String LookupPath)
 ```
 
 > This interface has two implementations by default, one for each file version. 
@@ -55,6 +56,7 @@ List<FileDBNode> Children
 int ChildCount
 
 IEnumerable<FileDBNode> SelectNodes(String LookupPath)
+FileDBNode SelectSingleNode(String LookupPath)
 ```
 
 ## class Attrib (extends FileDBNode)
@@ -128,18 +130,44 @@ You can run very primitive and simple Node Lookups by Node Names in the DOM stru
 ```
 Root1
     ChildA
-        ChildChild
+        ChildChildA
     ChildB
+    ChildC
+        ChildChildB
+        ChildChildB
+        ChildChildB
 ```
 
 In the above Node Structure "document", you can look up ChildA with:
 
 ```C#
-document.SelectNodes("Root1/ChildA");
+document.SelectSingleNode("Root1/ChildA");
 ```
 
-> You can also run lookups for Tags. in this case, the lookup will start at the Tags' children. 
+> This will return a single FileDBNode.
 
-> This Lookup will always return an IEnumerable<FileDBNode>. 
+You can also select all Nodes matching a pattern at once: 
+
+```C#
+document.SelectNodes("Root1/ChildC/ChildChildB")
+```
+
+will select all three ChildChildB nodes.
+
+> This Lookup will return an IEnumerable<FileDBNode>.
+
+> You can also run lookups for Tags. in this case, the lookup will treat the Tags' children as root level.
 
 If you want to use it, the extension method SelectNodes(String Lookup) is available for every IEnumerable<FileDBNode>.
+
+## Lookup Filters
+
+There are overloads for SelectNodes and SelectSingleNode taking in an additional parameter of the `delegate bool LookupCondition(FileDBNode node)` so you can pass in your own per-node-filtering functions. 
+
+```C#
+SelectNodes(Collection, Lookup, node => node.GetName().Equals("None"))
+```
+
+## Additional Lookups
+
+`SelectSingleTag(String Lookup)` will return the first node matching Lookup that also is a Tag. Analog to this, `SelectSingleAttrib(String Lookup)` will return the first Attrib node that matches Lookup. 
