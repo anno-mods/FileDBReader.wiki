@@ -185,3 +185,76 @@ document.SelectNodes("Root1/ChildC/ChildChildB")
 ```
 
 > This will select all three ChildChildB nodes.
+
+# Object Serialization
+
+Starting with Release 2.1, the Library supports Object Serialization and Deserialization.
+
+## Limitations
+- You can serialize public Properties with get and set access, not Fields.
+
+```C#
+public int TestInt { get; set; }
+```
+- For now, the only enumerables supported are Arrays.
+
+- Strings are a bit of a sketchy topic because of encoding, since it must be known for each String or String[] Property individually. In order to manage that, you can use EncodingAwareStrings as a datatype. 
+
+## How to Use
+
+Sample Serialization: 
+```C#
+MyObjectType Object = new MyObjectType()
+Stream Result = FileDBConvert.SerializeObject<MyObjectType>(Object, new FileDBSerializerOptions() { Version = FileDBDocumentVersion.Version2 });
+```
+
+Sample Deserialization:
+```C#
+MyObjectType Result = FileDBConvert.DeserializeObject<MyObjectType>(MyFileDBStream, new FileDBSerializerOptions() { Version = FileDBDocumentVersion.Version2 });
+```
+
+# EncodingAwareStrings
+
+```C#
+using FileDBSerializing.EncodingAwareStrings;
+```
+
+These Strings an implementation that offer convenient access to a string that knows its Encoding. 
+
+Constructors: 
+
+```C#
+//assigns the value of S to the EncodingAwareString upon construction
+public UTF8String(String s)
+
+//assigns the value of b to the EncodingAwareString upon construction
+public UTF8String(byte[] b)
+```
+
+Properties: 
+
+```C#
+public StringBuilder Content { get; }
+```
+
+The Content StringBuilder is meant to enable manipulation on the content in a non-destructive manner. 
+
+Methods:
+
+```C#
+//returns the byte representation of the string in its encoding
+public byte[] GetBytes();
+//returns the String itself
+public String ToString();
+//Returns a deep copy of the string as a UTF8String
+public UTF8String ToUTF8();
+//Returns a deep copy of the string as a UnicodeString 
+public UnicodeString ToUnicode();
+//Returns a deep copy of the string as a UTF32String  
+public UTF32String ToUTF32();
+//Returns a deep copy of the string as a ASCIIString 
+public ASCIIString ToAscii();
+```
+
+- you can implicitly assign an EncodingAwareString from a String and vice-versa.
+- You can implicitly assign an EncodingAwareString from a byte array.
