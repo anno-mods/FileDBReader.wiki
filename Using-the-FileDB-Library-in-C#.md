@@ -108,7 +108,7 @@ class WriteDocument
 
 <details>
 
-<summary>Before Version 2.1</summary>
+<summary>Before Version 2.2</summary>
  The DocumentParser class is generic to the IFileDBDocument Interface. 
 
 ```C#
@@ -128,7 +128,7 @@ class LoadFileDb
 ```
 </details>
 
-### Version 2.1 upwards 
+### Version 2.2 upwards 
 
 The DocumentParser takes in its FileDBDocumentVersion in the constructor
 
