@@ -86,7 +86,7 @@ You can always call `VersionDetector.GetCompressionVersion(Stream s);` to figure
 
 # Writing a DOM structure to a Stream
 
-the following code example shows how to serialize the FileDBDocument filedbDoc into a Stream.
+the following code example shows how to write the FileDBDocument filedbDoc into a Stream.
 
 ```C#
 using System.IO;
@@ -97,16 +97,19 @@ class WriteDocument
     public static void Main(String[] args)
     {
         DocumentWriter writer = new DocumentWriter();
-        Stream outstream = writer.WriteFileDBToStream(V2Document, new MemoryStream() );
+        Stream outstream = writer.WriteFileDBToStream(filedbDoc, new MemoryStream() );
     }
 }
 ```
 
 > the WriteFileDBToStream method takes in any stream, serializes into it and returns the result. This means you could also serialize directly to, i.e. a FileStream, if you wanted to do so. But, be aware that serializing into a FileStream directly comes at a significant performance loss. If you don't value your memory, just serialize to a memorystream and copy it to a FileStream.
 
-# Loading a DOM structure from a File
+# Loading a DOM structure from a File (WARNING: VERSION SPECIFIC)
 
-The DocumentParser class is generic to the IFileDBDocument Interface. 
+<details>
+
+<summary>Before Version 2.1</summary>
+ The DocumentParser class is generic to the IFileDBDocument Interface. 
 
 ```C#
 using System.IO;
@@ -123,8 +126,28 @@ class LoadFileDb
     }
 }
 ```
+</details>
 
-> You need to know the version of a document before loading the file. 
+### Version 2.1 upwards 
+
+The DocumentParser takes in its FileDBDocumentVersion in the constructor
+
+```C#
+using System.IO;
+using FileDBSerializing;
+
+class LoadFileDb
+{
+    public static void Main(String[] args)
+    {
+        FileStream fs = File.OpenRead("test.bin");
+        DocumentParser loader = new DocumentParser(FileDBDocumentVersion.Version2);
+        FileDBDocument fileDbDoc = loader.LoadFileDBDocument(fs);
+    }
+}
+```
+
+> In any case, you need to know the version of a document before loading the file. 
 
 # Node Lookups
 
