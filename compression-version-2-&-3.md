@@ -55,3 +55,10 @@ The magic bytes are 8, -2 in Int32:
 # Version 3 
 It's just like version 2, but the magic bytes are 8, -3 in Int32:
 `0x08 0x00 0x00 0x00 0xFD 0xFF 0xFF 0xFF`
+
+Also, there is information on overall node count in the document, which is located at the end of the file right before the offsets: 
+
+| Offset | Field | Size |
+|-|-|-|
+| -32 | unknown (all 0) | 8 |
+| -24 | Node Count | 8 | 
