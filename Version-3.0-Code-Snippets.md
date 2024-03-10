@@ -45,7 +45,7 @@ For serialization to a stream, you do
 ```C#
 BBDocument doc; 
 MyType obj; 
-FileDBConvert.SerializeObject(obj, new BBSerializerOptions(), new MemoryStream());
+BBConvert.SerializeObject(obj, new BBSerializerOptions(), new MemoryStream());
 ```
 
 If you wish to instead serialize to a BBDocument, you can do the following: 
