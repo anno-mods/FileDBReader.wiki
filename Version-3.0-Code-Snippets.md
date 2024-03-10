@@ -55,3 +55,15 @@ BBDocument doc;
 MyType obj; 
 BBConvert.SerializeObjectToDocument(obj, new BBSerializerOptions());
 ```
+
+# Xml <-> BBDocument
+
+```C#
+BBDocument doc; 
+XmlDocument xmlDoc = doc.ToXmlDocument(); 
+```
+
+```C#
+XmlDocument doc; 
+BBDocument bbDoc = doc.ToBBDocument(); 
+```
