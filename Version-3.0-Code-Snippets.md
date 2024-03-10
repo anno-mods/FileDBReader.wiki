@@ -14,13 +14,13 @@ using var outStream = new MemoryStream();
 doc.WriteToStream(outStream);
 ```
 
+> V3 is used as the default version. 
+
 To use a custom version for writing, use: 
 
 ```C#
 doc.WriteToStream(outStream, BBDocumentVersion.V3);
 ```
-
-> Otherwise, V3 is used as the default version. 
 
 # Creating Node Structures 
 
