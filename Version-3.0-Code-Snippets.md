@@ -1,8 +1,4 @@
-
-
 # Writing
-
-## Writing the default way
 
 ```C#
 BBDocument doc; 
@@ -37,4 +33,22 @@ var stringAttrib = doc.CreateAttrib("MyStringAttribName", "Content", Encoding.UT
 //create Node Structure
 tag.AddChildren(attrib1, attrib2, stringAttrib);
 doc.AddRoot(tag);
+```
+
+# Serialization
+
+For serialization to a stream, you do
+
+```C#
+BBDocument doc; 
+MyType obj; 
+FileDBConvert.SerializeObject(obj, new FileDBSerializerOptions(), new MemoryStream());
+```
+
+If you wish to instead serialize to a BBDocument, you can do the following: 
+
+```C#
+BBDocument doc; 
+MyType obj; 
+FileDBConvert.SerializeObjectToDocument(obj, new FileDBSerializerOptions());
 ```
