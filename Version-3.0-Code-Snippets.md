@@ -1,4 +1,12 @@
-# Writing
+# Default IO
+
+### Loading 
+```C#
+using var inStream = new MemoryStream(); 
+var doc = BBDocument.LoadStream(inStream);
+```
+
+### Writing
 
 ```C#
 BBDocument doc; 
@@ -6,18 +14,13 @@ using var outStream = new MemoryStream();
 doc.WriteToStream(outStream);
 ```
 
-To use a custom version, use: 
+To use a custom version for writing, use: 
 
 ```C#
 doc.WriteToStream(outStream, BBDocumentVersion.V3);
 ```
 
-# Loading 
-
-```C#
-using var inStream = new MemoryStream(); 
-var doc = BBDocument.LoadStream(inStream);
-```
+> Otherwise, V3 is used as the default version. 
 
 # Creating Node Structures 
 
