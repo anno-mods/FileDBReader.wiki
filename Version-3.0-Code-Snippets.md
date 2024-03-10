@@ -22,7 +22,7 @@ To use a custom version for writing, use:
 doc.WriteToStream(outStream, BBDocumentVersion.V3);
 ```
 
-# Creating Node Structures 
+# Creating Documents from scratch 
 
 ```C#
 BBDocument doc; 
