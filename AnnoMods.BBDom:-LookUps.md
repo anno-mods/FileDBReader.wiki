@@ -9,7 +9,7 @@ Importing the Namespace will give you the option to run very primitive and simpl
 
 ## New Methods
 
-These Lookup methods can be run on any BBDocument, Tag, or on any `IEnumerable<BBNode>`. 
+These Lookup methods can be run on any [BBDocument](https://github.com/anno-mods/FileDBReader/blob/master/FileDBSerializer/FileDBSerializer/Document/BBDocument.cs), [Tag](https://github.com/anno-mods/FileDBReader/blob/master/FileDBSerializer/FileDBSerializer/Document/Tag.cs), or on any `IEnumerable<BBNode>`. 
 
 ```C#
 //Selects a Collection of Nodes that match the lookup
