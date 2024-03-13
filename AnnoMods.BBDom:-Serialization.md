@@ -45,7 +45,7 @@ public int TestInt { get; set; }
 ```
 - For now, the only enumerables supported are Arrays.
 
-- Strings are a bit of a sketchy topic because of encoding, since it must be known for each String or String[] Property individually. In order to manage that, you can use [EncodingAwareStrings](https://github.com/anno-mods/FileDBReader/wiki/Using-the-FileDB-Library-in-C%23#encodingawarestrings) as a datatype. 
+- Strings are a bit of a sketchy topic because of encoding, since it must be known for each String or String[] Property individually. In order to manage that, you can use [EncodingAwareStrings](https://github.com/anno-mods/FileDBReader/wiki/AnnoMods.BBDom:-Serialization#encodingawarestrings) as a datatype. 
 
 ## OnSerialized method
 
