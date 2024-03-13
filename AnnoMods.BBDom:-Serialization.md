@@ -86,3 +86,49 @@ in class BBSerializerOptions:
 
 ## Nullable Types
 - Nullable<T> is treated exactly like T would. 
+
+# EncodingAwareStrings
+
+```C#
+using FileDBSerializing.EncodingAwareStrings;
+```
+
+These Strings an implementation that offer convenient access to a string that knows its Encoding. 
+
+Constructors: 
+
+```C#
+//assigns the value of S to the EncodingAwareString upon construction
+public UTF8String(String s)
+
+//assigns the value of b to the EncodingAwareString upon construction
+public UTF8String(byte[] b)
+```
+
+Properties: 
+
+```C#
+public StringBuilder Content { get; }
+```
+
+The Content StringBuilder is meant to enable manipulation on the content in a non-destructive manner. 
+
+Methods:
+
+```C#
+//returns the byte representation of the string in its encoding
+public byte[] GetBytes();
+//returns the String itself
+public String ToString();
+//Returns a deep copy of the string as a UTF8String
+public UTF8String ToUTF8();
+//Returns a deep copy of the string as a UnicodeString 
+public UnicodeString ToUnicode();
+//Returns a deep copy of the string as a UTF32String  
+public UTF32String ToUTF32();
+//Returns a deep copy of the string as a ASCIIString 
+public ASCIIString ToAscii();
+```
+
+- you can implicitly assign an EncodingAwareString from a String and vice-versa.
+- You can implicitly assign an EncodingAwareString from a byte array.
