@@ -2,24 +2,24 @@
 # Node Lookups
 
 ```C#
-using FileDBSerializing.LookUps;
+using AnnoMods.BBDom.LookUps;
 ```
 
 Importing the Namespace will give you the option to run very primitive and simple Node Lookups by Node Names in the DOM structure. 
 
 ## New Methods
 
-These Lookup methods can be run on [IFileDBDocument](https://github.com/anno-mods/FileDBReader/wiki/Using-the-FileDB-Serializing-Library-in-C%23/_edit#interface-ifiledbdocument), [Tag](https://github.com/anno-mods/FileDBReader/wiki/Using-the-FileDB-Serializing-Library-in-C%23/_edit#class-tag-extends-filedbnode), or on any `IEnumerable<FileDBNode>`. 
+These Lookup methods can be run on any BBDocument, Tag, or on any `IEnumerable<BBNode>`. 
 
 ```C#
 //Selects a Collection of Nodes that match the lookup
-IEnumerable<FileDBNode> SelectNodes(String Lookup);
+IEnumerable<BBNode> SelectNodes(String Lookup);
 //Selects a Collection of Nodes that match the lookup and the provided LookupCondition
-IEnumerable<FileDBNode> SelectNodes(String Lookup, LookupCondition condition);
+IEnumerable<BBNode> SelectNodes(String Lookup, LookupCondition condition);
 //Selects the first Node matching the Lookup
-FileDBNode SelectSingleNode(String Lookup);
+BBNodeSelectSingleNode(String Lookup);
 //Selects the first Node matching the Lookup and the provided LookupCondition
-FileDBNode SelectSingleNode(String Lookup, LookupCondition condition)
+BBNode SelectSingleNode(String Lookup, LookupCondition condition)
 ```
 
 ## Lookup Paths 
@@ -57,7 +57,7 @@ document.SelectNodes("Root1/ChildC/ChildChildB")
 
 ## Lookup Filters
 
-There are overloads for SelectNodes and SelectSingleNode taking in a delegate function  `bool LookupCondition(FileDBNode node)` so you can pass in your own per-node-filtering functions like in the following example:
+There are overloads for SelectNodes and SelectSingleNode taking in a delegate function  `bool LookupCondition(BBNode node)` so you can pass in your own per-node-filtering functions like in the following example:
 
 ```C#
 SelectNodes(Collection, Lookup, node => node.GetName().Equals("None") && node is Tag)
