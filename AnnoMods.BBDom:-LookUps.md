@@ -17,7 +17,7 @@ IEnumerable<BBNode> SelectNodes(String Lookup);
 //Selects a Collection of Nodes that match the lookup and the provided LookupCondition
 IEnumerable<BBNode> SelectNodes(String Lookup, LookupCondition condition);
 //Selects the first Node matching the Lookup
-BBNodeSelectSingleNode(String Lookup);
+BBNode SelectSingleNode(String Lookup);
 //Selects the first Node matching the Lookup and the provided LookupCondition
 BBNode SelectSingleNode(String Lookup, LookupCondition condition)
 ```
